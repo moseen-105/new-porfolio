@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
+    />
+    <meta
+      name="description"
+      content="Mohammed MOSEEN N – Full Stack Developer portfolio, skilled in C++, Java, MERN, DSA, and AI. Fully responsive."
+    />
+    <title>MOSEEN N | Full Stack Dev + AI Assistant</title>
+    <!-- Google Font + Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ----- RESET & VARIABLES (DEFAULT DARK) ----- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --bg-dark: #0b121f;
+        --bg-deep: #0d1a2b;
+        --surface-glass: rgba(15, 30, 45, 0.4);
+        --glass-border: rgba(0, 255, 255, 0.15);
+        --neon-cyan: #2dd4bf;
+        --neon-glow: #5eead4;
+        --text-light: #e2e8f0;
+        --text-dim: #a0b3c8;
+        --nav-bg: rgba(8, 20, 35, 0.8);
+        --card-bg: rgba(18, 35, 50, 0.5);
+        --transition: all 0.25s ease;
+        --chat-bg: rgba(10, 25, 40, 0.96);
+        --chat-border: var(--neon-cyan);
+        --user-msg-bg: rgba(45, 212, 191, 0.2);
+        --bot-msg-bg: rgba(255, 255, 255, 0.08);
+        --input-bg: rgba(0, 0, 0, 0.3);
+      }
+
+      /* ----- LIGHT MODE OVERRIDES ----- */
+      body.light-mode {
+        --bg-dark: #f0f9ff;
+        --bg-deep: #e6f0fa;
+        --surface-glass: rgba(200, 225, 240, 0.6);
+        --glass-border: rgba(0, 150, 150, 0.2);
+        --neon-cyan: #0f7b6b;
+        --neon-glow: #149e8a;
+        --text-light: #0a1e2f;
+        --text-dim: #2c4056;
+        --nav-bg: rgba(220, 240, 255, 0.85);
+        --card-bg: rgba(255, 255, 255, 0.5);
+        --chat-bg: rgba(240, 248, 255, 0.96);
+        --chat-border: #0f7b6b;
+        --user-msg-bg: rgba(15, 123, 107, 0.15);
+        --bot-msg-bg: rgba(0, 0, 0, 0.05);
+        --input-bg: rgba(255, 255, 255, 0.5);
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, var(--bg-deep), var(--bg-dark));
+        color: var(--text-light);
+        line-height: 1.5;
+        min-height: 100vh;
+        backdrop-filter: blur(2px);
+        overflow-x: hidden;
+        width: 100%;
+        transition: background 0.3s, color 0.2s;
+      }
+
+      /* ----- TYPOGRAPHY & UTILS ----- */
+      h1,
+      h2,
+      h3 {
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      h2 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+        margin-bottom: 2rem;
+        background: linear-gradient(
+          130deg,
+          var(--text-light),
+          var(--neon-cyan)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: inline-block;
+      }
+
+      section {
+        padding: clamp(3rem, 8vh, 6rem) clamp(1.5rem, 5%, 8%);
+        scroll-margin-top: 4rem;
+      }
+
+      /* ----- STICKY NAVBAR ----- */
+      nav {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        padding: 0.8rem 5%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--nav-bg);
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--glass-border);
+        z-index: 1000;
+        gap: 0.5rem 1rem;
+      }
+
+      .logo {
+        font-size: clamp(1.4rem, 4vw, 1.8rem);
+        font-weight: 700;
+        background: linear-gradient(
+          145deg,
+          var(--text-light),
+          var(--neon-cyan)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.5px;
+        flex: 1 1 auto;
+      }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: clamp(1rem, 3vw, 2.5rem);
+        list-style: none;
+        justify-content: flex-end;
+        flex: 2 1 auto;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-dim);
+        font-weight: 500;
+        font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+        transition: var(--transition);
+        border-bottom: 2px solid transparent;
+        padding-bottom: 4px;
+        white-space: nowrap;
+      }
+
+      .nav-links a:hover {
+        color: var(--neon-cyan);
+        border-bottom-color: var(--neon-cyan);
+      }
+
+      .theme-toggle {
+        flex: 0 0 auto;
+        cursor: pointer;
+        font-size: 1.3rem;
+      }
+
+      /* ----- HERO SECTION (no photo) ----- */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        perspective: 1200px;
+        padding: 2rem 1rem;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+            rgba(45, 212, 191, 0.05) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(45, 212, 191, 0.05) 1px, transparent 1px);
+        background-size: clamp(20px, 5vw, 40px) clamp(20px, 5vw, 40px);
+        z-index: 0;
+      }
+
+      .bg-orb {
+        position: absolute;
+        width: min(90vw, 500px);
+        height: min(90vw, 500px);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(
+          circle at 30% 30%,
+          var(--neon-glow),
+          var(--neon-cyan),
+          #0ea5a4
+        );
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.2;
+        animation: spinOrb 20s linear infinite,
+          pulseGlow 4s ease-in-out infinite;
+        z-index: 0;
+      }
+
+      @keyframes spinOrb {
+        0% {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        100% {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+      @keyframes pulseGlow {
+        0% {
+          opacity: 0.15;
+          filter: blur(60px) brightness(1);
+        }
+        50% {
+          opacity: 0.3;
+          filter: blur(70px) brightness(1.3);
+        }
+        100% {
+          opacity: 0.15;
+          filter: blur(60px) brightness(1);
+        }
+      }
+
+      .sphere-wrapper {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(80vw, 500px);
+        height: min(80vw, 500px);
+        z-index: 0;
+        opacity: 0.1;
+        pointer-events: none;
+      }
+
+      .sphere {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        animation: spinSphere 25s linear infinite;
+      }
+
+      .facet {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+        clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        transform-origin: center;
+      }
+      .facet:nth-child(1) {
+        transform: rotateX(60deg) rotateY(0deg);
+      }
+      .facet:nth-child(2) {
+        transform: rotateX(-60deg) rotateY(90deg);
+      }
+      .facet:nth-child(3) {
+        transform: rotateY(60deg) rotateX(90deg);
+      }
+      .facet:nth-child(4) {
+        transform: rotateY(-60deg) rotateX(180deg);
+      }
+
+      @keyframes spinSphere {
+        0% {
+          transform: rotateX(0deg) rotateY(0deg);
+        }
+        100% {
+          transform: rotateX(360deg) rotateY(360deg);
+        }
+      }
+
+      .hero h1,
+      .hero h3,
+      .hero p {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.2rem, 10vw, 5rem);
+        line-height: 1.1;
+      }
+
+      .hero-name {
+        color: #38bdf8;
+        text-shadow: 0 0 10px rgba(56, 189, 248, 0.5),
+          0 0 20px rgba(56, 189, 248, 0.3);
+      }
+
+      .hero h3 {
+        font-size: clamp(1.3rem, 5vw, 2rem);
+        font-weight: 400;
+        color: #7dd3fc;
+        margin: 0.5rem 0 1rem;
+      }
+
+      .hero p {
+        font-size: clamp(0.95rem, 3vw, 1.2rem);
+        color: var(--text-dim);
+        padding: 0 1rem;
+        max-width: 700px;
+      }
+
+      /* ===== SKILLS SECTION – COMPACT CARDS ===== */
+      .about-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+        gap: 1.2rem;
+      }
+
+      .glass-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        padding: 1.2rem 1.5rem;
+        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        transition: var(--transition);
+      }
+
+      .glass-card:hover {
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 30px rgba(45, 212, 191, 0.2);
+        transform: translateY(-4px);
+      }
+
+      .glass-card h3 {
+        margin-bottom: 0.8rem !important;
+        font-size: 1.3rem;
+      }
+
+      .skills-list {
+        list-style: none;
+      }
+
+      .skills-list li {
+        margin-bottom: 0.3rem;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .skills-list li::before {
+        content: "▹";
+        color: var(--neon-cyan);
+        font-size: 1.2rem;
+        line-height: 1;
+      }
+
+      /* ----- PROJECT CARD ----- */
+      .project-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(45, 212, 191, 0.2);
+        border-radius: clamp(28px, 5vw, 40px);
+        padding: clamp(1.8rem, 5vw, 2.8rem);
+        transition: var(--transition);
+        box-shadow: 0 20px 30px -10px #00000055;
+      }
+
+      .project-card:hover {
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 40px rgba(45, 212, 191, 0.3);
+        transform: scale(1.01) translateY(-6px);
+      }
+
+      #featured-project {
+        border: 1px solid rgba(45, 212, 191, 0.4);
+      }
+      #featured-project:hover {
+        border-color: #2dd4bf;
+        box-shadow: 0 0 5px #2dd4bf, 0 0 10px #2dd4bf,
+          0 0 20px rgba(45, 212, 191, 0.6), 0 0 40px rgba(45, 212, 191, 0.3);
+        transform: scale(1.01) translateY(-6px);
+      }
+
+      .project-card h3 {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        color: var(--neon-glow);
+        margin-bottom: 0.8rem;
+      }
+
+      .project-card p {
+        font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+        color: var(--text-dim);
+      }
+
+      .project-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin: 1.5rem 0 0.5rem;
+      }
+
+      .tech-tag {
+        background: rgba(45, 212, 191, 0.1);
+        border: 1px solid var(--neon-cyan);
+        border-radius: 50px;
+        padding: 0.3rem 1rem;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--neon-cyan);
+        white-space: nowrap;
+      }
+
+      /* ----- ABOUT SECTION (narrow card) ----- */
+      #about {
+        max-width: 800px;
+        margin: 0 auto;
+        padding-top: 2rem;
+      }
+
+      #about .glass-card {
+        text-align: left;
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+
+      /* ----- CONTACT ----- */
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        background: var(--card-bg);
+        backdrop-filter: blur(12px);
+        border-radius: clamp(28px, 5vw, 40px);
+        padding: clamp(1.8rem, 5vw, 3rem);
+        border: 1px solid rgba(45, 212, 191, 0.4);
+        max-width: 800px;
+        margin: 0 auto;
+        transition: var(--transition);
+      }
+
+      .contact-info:hover {
+        border-color: #2dd4bf;
+        box-shadow: 0 0 5px #2dd4bf, 0 0 10px #2dd4bf,
+          0 0 20px rgba(45, 212, 191, 0.6);
+        transform: translateY(-4px);
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: clamp(1rem, 3vw, 1.3rem);
+        border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+        padding-bottom: 1rem;
+        flex-wrap: wrap;
+        color: var(--text-light);
+      }
+
+      .contact-item a {
+        color: var(--neon-cyan);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+        word-break: break-all;
+      }
+
+      .contact-item a:hover {
+        text-shadow: 0 0 8px var(--neon-cyan);
+        text-decoration: underline wavy var(--neon-cyan) 1px;
+      }
+
+      .contact-icon {
+        font-size: 1.8rem;
+        width: 2.8rem;
+        height: 2.8rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(45, 212, 191, 0.1);
+        border-radius: 50%;
+        color: var(--neon-cyan);
+        flex-shrink: 0;
+      }
+
+      /* ----- FOOTER ----- */
+      footer {
+        text-align: center;
+        padding: 1.5rem 5%;
+        background: var(--nav-bg);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--glass-border);
+        color: var(--text-dim);
+        font-size: clamp(0.8rem, 2.5vw, 1rem);
+      }
+
+      /* ===== CHATBOT ===== */
+      #chatbot-toggle {
+        position: fixed;
+        bottom: max(15px, 2vh);
+        right: max(15px, 2vw);
+        background: var(--neon-cyan);
+        color: #000;
+        border: none;
+        border-radius: 50%;
+        width: clamp(50px, 12vw, 60px);
+        height: clamp(50px, 12vw, 60px);
+        font-size: clamp(24px, 6vw, 28px);
+        cursor: pointer;
+        box-shadow: 0 0 20px var(--neon-cyan);
+        z-index: 2000;
+        transition: 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #chatbot-toggle:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 30px var(--neon-glow);
+      }
+
+      #chatbot-container {
+        position: fixed;
+        bottom: max(80px, 10vh);
+        right: max(10px, 2vw);
+        width: min(92%, 360px);
+        max-width: 380px;
+        height: 70vh;
+        max-height: 500px;
+        background: var(--chat-bg);
+        border: 1px solid var(--chat-border);
+        border-radius: 24px;
+        display: flex;
+        flex-direction: column;
+        backdrop-filter: blur(16px);
+        z-index: 2000;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        color: var(--text-light);
+      }
+
+      #chatbot-header {
+        padding: 14px;
+        background: var(--neon-cyan);
+        color: #000;
+        font-weight: 700;
+        text-align: center;
+        border-radius: 24px 24px 0 0;
+        font-size: 1.1rem;
+      }
+
+      #chatbot-messages {
+        flex: 1;
+        padding: 12px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        scroll-behavior: smooth;
+      }
+
+      .user-msg {
+        text-align: right;
+        color: var(--text-light);
+        background: var(--user-msg-bg);
+        padding: 8px 12px;
+        border-radius: 18px 18px 4px 18px;
+        align-self: flex-end;
+        max-width: 85%;
+        word-break: break-word;
+      }
+
+      .bot-msg {
+        text-align: left;
+        color: var(--text-light);
+        background: var(--bot-msg-bg);
+        padding: 8px 12px;
+        border-radius: 18px 18px 18px 4px;
+        align-self: flex-start;
+        max-width: 85%;
+        border: 1px solid rgba(45, 212, 191, 0.3);
+        word-break: break-word;
+      }
+
+      #chatbot-input-area {
+        display: flex;
+        border-top: 1px solid var(--chat-border);
+        background: var(--input-bg);
+      }
+
+      #chatbot-input {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--text-light);
+        font-size: 0.95rem;
+        min-width: 0;
+      }
+
+      #chatbot-input::placeholder {
+        color: var(--text-dim);
+        font-style: italic;
+        opacity: 0.8;
+      }
+
+      #chatbot-input-area button {
+        padding: 0 16px;
+        border: none;
+        background: var(--neon-cyan);
+        color: black;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+        font-size: 0.95rem;
+        white-space: nowrap;
+      }
+
+      #chatbot-input-area button:hover {
+        background: var(--neon-glow);
+        box-shadow: 0 0 10px var(--neon-cyan);
+      }
+
+      /* ----- SCROLL ANIMATION ----- */
+      .fade-section {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.9s cubic-bezier(0.2, 0.9, 0.3, 1),
+          transform 0.9s ease;
+      }
+      .fade-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ----- ADDITIONAL SMALL SCREEN FIXES ----- */
+      @media (max-width: 480px) {
+        nav {
+          flex-direction: column;
+          align-items: stretch;
+          padding: 0.7rem 4%;
+        }
+        .logo {
+          text-align: center;
+        }
+        .nav-links {
+          justify-content: center;
+          gap: 0.8rem 1.2rem;
+        }
+        .nav-links a {
+          font-size: 0.9rem;
+        }
+        .theme-toggle {
+          position: absolute;
+          top: 0.8rem;
+          right: 1rem;
+        }
+        .glass-card,
+        .project-card,
+        .contact-info {
+          padding: 1.2rem;
+        }
+        .contact-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.4rem;
+        }
+        #chatbot-container {
+          width: 95%;
+          right: 2.5%;
+          max-width: none;
+        }
+      }
+
+      @media (max-height: 600px) and (orientation: landscape) {
+        .hero {
+          min-height: 120vh;
+        }
+        #chatbot-container {
+          height: 80vh;
+          bottom: 10px;
+        }
+      }
+
+      /* Skills card border sparkle */
+      #skills .glass-card {
+        border: 1px solid rgba(45, 212, 191, 0.4);
+      }
+      #skills .glass-card:hover {
+        border-color: #2dd4bf;
+        box-shadow: 0 0 5px #2dd4bf, 0 0 10px #2dd4bf,
+          0 0 20px rgba(45, 212, 191, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- STICKY NAVBAR -->
+    <nav>
+      <div class="logo">MOSEEN</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="theme-toggle" onclick="toggleTheme()">
+        <span id="theme-icon">🌙</span>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION (no photo) -->
+    <section id="home" class="hero fade-section">
+      <div class="sphere-wrapper">
+        <div class="sphere">
+          <div class="facet"></div>
+          <div class="facet"></div>
+          <div class="facet"></div>
+          <div class="facet"></div>
+        </div>
+      </div>
+      <div class="bg-orb"></div>
+      <h1 class="hero-name">MOHAMMED MOSEEN N</h1>
+      <h3>Full Stack Developer</h3>
+      <p>
+        Computer Science Engineering student with a deep passion for building
+        scalable web systems, solving DSA problems, and crafting intuitive user
+        experiences.
+      </p>
+    </section>
+
+    <!-- ABOUT SECTION (narrow card) -->
+    <section id="about" class="fade-section">
+      <h2>About Me</h2>
+      <div class="glass-card">
+        <p>
+          I’m Mohammed Moseen N, a Computer Science Engineering student with a
+          strong interest in full stack web development and problem solving. I
+          enjoy building responsive web applications using HTML, CSS, and
+          JavaScript, and I continuously improve my skills in Data Structures
+          and Algorithms. I’m passionate about learning new technologies and
+          creating practical, real-world solutions.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="fade-section">
+      <h2>Technical Expertise</h2>
+      <div class="about-grid">
+        <div class="glass-card">
+          <h3>Programming</h3>
+          <ul class="skills-list">
+            <li>C</li>
+            <li>C++</li>
+            <li>Java</li>
+          </ul>
+        </div>
+        <div class="glass-card">
+          <h3>Web Technologies</h3>
+          <ul class="skills-list">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>React (Learning)</li>
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>MongoDB</li>
+          </ul>
+        </div>
+        <div class="glass-card">
+          <h3>Core Concepts</h3>
+          <ul class="skills-list">
+            <li>Data Structures & Algorithms</li>
+            <li>Problem Solving</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="fade-section">
+      <h2>Featured Project</h2>
+      <div class="project-card" id="featured-project">
+        <h3>QR Visitor Tracking – AI powered</h3>
+        <p>
+          A QR-based system that works both online and offline, storing scan
+          data locally and syncing automatically when internet is available.
+          Ideal for visitor management, event check-ins, and attendance tracking
+          with a simple and secure UI/UX.
+        </p>
+        <div class="project-tech">
+          <span class="tech-tag">HTML/CSS</span>
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">Express</span>
+          <span class="tech-tag">MongoDB</span>
+          <span class="tech-tag">offline-first</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="fade-section">
+      <h2>Connect</h2>
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-icon">-></span> Tamil Nadu, India
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">-></span>
+          <a
+            href="https://github.com/moseenpro45/"
+            target="_blank"
+            rel="noopener"
+            >github.com/moseenpro45</a
+          >
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">-></span>
+          <a href="mailto:moseen.dev@example.com">moseen.dev@example.com</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>© 2026 Mohammed MOSEEN N — Built with AI‑inspired assistant</footer>
+
+    <!-- CHATBOT -->
+    <button id="chatbot-toggle" onclick="toggleChat()">🤖</button>
+    <div id="chatbot-container">
+      <div id="chatbot-header">💬 Ask Moseen AI</div>
+      <div id="chatbot-messages"></div>
+      <div id="chatbot-input-area">
+        <input
+          type="text"
+          id="chatbot-input"
+          placeholder="Ask about Moseen..."
+        />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <script>
+      // ----- FADE ON SCROLL -----
+      (function () {
+        const sections = document.querySelectorAll(".fade-section");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) entry.target.classList.add("visible");
+            });
+          },
+          { threshold: 0.2, rootMargin: "0px 0px -20px 0px" }
+        );
+        sections.forEach((s) => observer.observe(s));
+        window.addEventListener("load", () => {
+          sections.forEach((s) => {
+            if (s.getBoundingClientRect().top < window.innerHeight - 100)
+              s.classList.add("visible");
+          });
+        });
+      })();
+
+      // ----- CHATBOT -----
+      function toggleChat() {
+        const chat = document.getElementById("chatbot-container");
+        chat.style.display = chat.style.display === "flex" ? "none" : "flex";
+      }
+
+      function sendMessage() {
+        const input = document.getElementById("chatbot-input");
+        const message = input.value.trim();
+        if (!message) return;
+        addMessage("user", message);
+        input.value = "";
+        setTimeout(
+          () => addMessage("bot", getBotReply(message.toLowerCase())),
+          400
+        );
+      }
+
+      function addMessage(sender, text) {
+        const msgs = document.getElementById("chatbot-messages");
+        const div = document.createElement("div");
+        div.className = sender === "user" ? "user-msg" : "bot-msg";
+        div.textContent = text;
+        msgs.appendChild(div);
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+
+      function getBotReply(q) {
+        if (q.includes("who") || q.includes("about"))
+          return "Moseen is a CS student passionate about full stack, DSA, and AI.";
+        if (q.includes("skill"))
+          return "Skilled in C, C++, Java, HTML, CSS, JS, React (learning), Node.js, Express, MongoDB.";
+        if (q.includes("project"))
+          return "Main project: QR Visitor Tracking (offline-first, MERN stack).";
+        if (
+          q.includes("contact") ||
+          q.includes("email") ||
+          q.includes("github")
+        )
+          return "GitHub: github.com/moseenpro45 | email: moseen.dev@example.com";
+        if (q.includes("certification") || q.includes("oracle"))
+          return "Moseen is Oracle AI Certified (2025).";
+        return "Ask about his skills, projects, certifications, or contact.";
+      }
+
+      document
+        .getElementById("chatbot-input")
+        .addEventListener("keypress", (e) => {
+          if (e.key === "Enter") sendMessage();
+        });
+
+      // ----- THEME TOGGLE (persistent) -----
+      function toggleTheme() {
+        const body = document.body;
+        const icon = document.getElementById("theme-icon");
+        body.classList.toggle("light-mode");
+        if (body.classList.contains("light-mode")) {
+          icon.textContent = "☀️";
+          localStorage.setItem("theme", "light");
+        } else {
+          icon.textContent = "🌙";
+          localStorage.setItem("theme", "dark");
+        }
+      }
+
+      window.onload = function () {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light") {
+          document.body.classList.add("light-mode");
+          document.getElementById("theme-icon").textContent = "☀️";
+        } else {
+          document.getElementById("theme-icon").textContent = "🌙";
+        }
+      };
+    </script>
+  </body>
+</html>
